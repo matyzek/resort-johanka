@@ -1,0 +1,1193 @@
+<!DOCTYPE html>
+<html lang="cs">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Resort Johanka — Místo inspirované přírodou</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,opsz,wght@0,6..96,300;0,6..96,400;0,6..96,500;1,6..96,300;1,6..96,400&family=Jost:wght@200;300;400;500;600&display=swap" rel="stylesheet">
+<style>
+
+/* ══════════════════════════════════════
+   RESET & ROOT
+══════════════════════════════════════ */
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+html { scroll-behavior: smooth; }
+
+:root {
+  --bg:      #faf6f0;
+  --bg2:     #f2ebe0;
+  --bg3:     #e8ddd0;
+  --brown:   #241508;
+  --brown2:  #3d2410;
+  --mid:     #7a5535;
+  --tan:     #b8865a;
+  --tan2:    #d4a878;
+  --cream:   #f8f1e6;
+  --white:   #ffffff;
+  --text:    #1c1208;
+  --muted:   #8a7060;
+  --border:  rgba(36,21,8,0.1);
+  --shadow:  0 24px 80px rgba(36,21,8,0.1);
+}
+
+body {
+  background: var(--bg);
+  color: var(--text);
+  font-family: 'Jost', sans-serif;
+  overflow-x: hidden;
+}
+
+/* noise */
+body::after {
+  content:'';
+  position: fixed; inset: 0;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.035'/%3E%3C/svg%3E");
+  background-size: 160px;
+  pointer-events: none;
+  z-index: 9000;
+  opacity: 0.6;
+}
+
+
+/* ══════════════════════════════════════
+   SCROLLBAR
+══════════════════════════════════════ */
+::-webkit-scrollbar { width: 4px; }
+::-webkit-scrollbar-track { background: var(--bg2); }
+::-webkit-scrollbar-thumb { background: var(--tan); border-radius: 10px; }
+
+/* ══════════════════════════════════════
+   NAVBAR
+══════════════════════════════════════ */
+.nav {
+  position: fixed; top: 0; left: 0; right: 0; z-index: 1000;
+  display: flex; align-items: center; justify-content: space-between;
+  padding: 28px 64px;
+  transition: all .45s ease;
+}
+.nav.scrolled {
+  padding: 16px 64px;
+  background: rgba(250,246,240,.94);
+  backdrop-filter: blur(20px);
+  border-bottom: 1px solid var(--border);
+  box-shadow: 0 4px 30px rgba(36,21,8,.06);
+}
+
+.nav-logo {
+  font-family: 'Bodoni Moda', serif;
+  font-size: 1.4rem; font-weight: 400;
+  letter-spacing: .04em;
+  color: var(--white);
+  text-decoration: none;
+  transition: color .3s;
+}
+.nav.scrolled .nav-logo { color: var(--brown); }
+.nav-logo span { font-style: italic; color: var(--tan2); }
+.nav.scrolled .nav-logo span { color: var(--tan); }
+
+.nav-links {
+  display: flex; align-items: center; gap: 36px;
+  list-style: none;
+}
+.nav-links a {
+  font-size: .75rem; font-weight: 500;
+  letter-spacing: .14em; text-transform: uppercase;
+  color: rgba(255,255,255,.75);
+  text-decoration: none; position: relative;
+  transition: color .25s;
+}
+.nav.scrolled .nav-links a { color: var(--muted); }
+.nav-links a::after {
+  content:''; position: absolute; bottom: -3px; left: 0;
+  width: 0; height: 1px; background: var(--tan);
+  transition: width .32s cubic-bezier(.4,0,.2,1);
+}
+.nav-links a:hover::after { width: 100%; }
+.nav-links a:hover { color: var(--white) !important; }
+.nav.scrolled .nav-links a:hover { color: var(--brown) !important; }
+
+.nav-book {
+  font-size: .72rem; font-weight: 500;
+  letter-spacing: .1em; text-transform: uppercase;
+  color: var(--brown) !important;
+  background: var(--tan2);
+  padding: 10px 26px; border-radius: 1px;
+  text-decoration: none;
+  transition: background .25s, transform .2s;
+}
+.nav-book:hover { background: var(--tan) !important; transform: translateY(-1px); }
+.nav-book::after { display: none !important; }
+
+.nav-burger {
+  display: none; flex-direction: column; gap: 5px;
+  background: none; border: none; cursor: none; padding: 5px;
+}
+.nav-burger span { display: block; width: 24px; height: 1.5px; background: var(--white); transition: all .3s; }
+.nav.scrolled .nav-burger span { background: var(--brown); }
+.nav-mobile {
+  display: none; position: fixed; inset: 0;
+  background: var(--brown); z-index: 999;
+  flex-direction: column; align-items: center; justify-content: center; gap: 32px;
+}
+.nav-mobile.open { display: flex; }
+.nav-mobile a {
+  font-family: 'Bodoni Moda', serif; font-size: 2rem; font-weight: 300;
+  color: var(--cream); text-decoration: none; transition: color .2s;
+}
+.nav-mobile a:hover { color: var(--tan2); }
+.nav-mob-close {
+  position: absolute; top: 28px; right: 64px;
+  background: none; border: none; cursor: none;
+  font-size: 1.8rem; color: var(--cream); line-height: 1;
+}
+
+/* ══════════════════════════════════════
+   HERO
+══════════════════════════════════════ */
+.hero {
+  height: 100vh; min-height: 700px;
+  position: relative;
+  display: flex; align-items: flex-end;
+  overflow: hidden;
+}
+
+.hero-bg {
+  position: absolute; inset: 0;
+  background-image: url('https://www.resort-johanka.cz/uploads/fotogalerie/w1920/869.jpg');
+  background-size: cover; background-position: center 35%;
+  transform: scale(1.06);
+  transition: transform .1s linear;
+}
+.hero-bg::after {
+  content:''; position: absolute; inset: 0;
+  background: linear-gradient(
+    165deg,
+    rgba(36,21,8,.15) 0%,
+    rgba(36,21,8,.05) 35%,
+    rgba(36,21,8,.5) 70%,
+    rgba(36,21,8,.88) 100%
+  );
+}
+
+.hero-content {
+  position: relative; z-index: 2;
+  width: 100%; padding: 0 64px 88px;
+  display: flex; align-items: flex-end; justify-content: space-between; gap: 48px;
+}
+
+.hero-eyebrow {
+  font-size: .68rem; font-weight: 500;
+  letter-spacing: .24em; text-transform: uppercase;
+  color: var(--tan2);
+  display: flex; align-items: center; gap: 14px;
+  margin-bottom: 22px;
+}
+.hero-eyebrow::before {
+  content:''; display: inline-block;
+  width: 32px; height: 1px; background: var(--tan2);
+}
+
+.hero-title {
+  font-family: 'Bodoni Moda', serif;
+  font-size: clamp(64px, 9vw, 136px);
+  font-weight: 300; line-height: .92;
+  letter-spacing: -.02em; color: var(--white);
+  margin-bottom: 28px;
+}
+.hero-title em { font-style: italic; color: var(--tan2); }
+
+.hero-desc {
+  font-size: .95rem; font-weight: 300;
+  color: rgba(255,255,255,.6);
+  line-height: 1.75; max-width: 380px;
+}
+
+.hero-right {
+  flex-shrink: 0;
+  display: flex; flex-direction: column;
+  align-items: flex-end; gap: 24px;
+}
+.hero-badges {
+  display: flex; flex-direction: column; gap: 10px; align-items: flex-end;
+}
+.hero-badge {
+  font-size: .68rem; font-weight: 500;
+  letter-spacing: .14em; text-transform: uppercase;
+  color: rgba(255,255,255,.5);
+  border: 1px solid rgba(255,255,255,.15);
+  padding: 7px 16px; border-radius: 1px;
+  backdrop-filter: blur(8px);
+}
+
+.hero-cta {
+  display: inline-flex; align-items: center; gap: 12px;
+  font-size: .76rem; font-weight: 500;
+  letter-spacing: .1em; text-transform: uppercase;
+  color: var(--brown);
+  background: var(--tan2); padding: 14px 32px; border-radius: 1px;
+  text-decoration: none;
+  transition: background .25s, gap .2s;
+}
+.hero-cta:hover { background: var(--white); gap: 18px; }
+.hero-cta svg { width: 16px; height: 16px; }
+
+.hero-scroll {
+  position: absolute; bottom: 88px; left: 50%; transform: translateX(-50%);
+  display: flex; flex-direction: column; align-items: center; gap: 10px;
+  z-index: 3;
+}
+.hero-scroll-line {
+  width: 1px; height: 56px;
+  background: linear-gradient(to bottom, rgba(255,255,255,.6), transparent);
+  animation: sline 2.2s ease-in-out infinite;
+}
+@keyframes sline {
+  0%   { transform: scaleY(0); transform-origin: top; }
+  50%  { transform: scaleY(1); transform-origin: top; }
+  51%  { transform: scaleY(1); transform-origin: bottom; }
+  100% { transform: scaleY(0); transform-origin: bottom; }
+}
+.hero-scroll span {
+  font-size: .6rem; letter-spacing: .22em;
+  text-transform: uppercase; color: rgba(255,255,255,.35);
+  writing-mode: vertical-rl;
+}
+
+/* ══════════════════════════════════════
+   TICKER
+══════════════════════════════════════ */
+.ticker {
+  background: var(--brown);
+  overflow: hidden; padding: 13px 0;
+}
+.ticker-inner {
+  display: flex; animation: tick 26s linear infinite;
+  white-space: nowrap; width: max-content;
+}
+.ticker-text {
+  font-size: .72rem; font-weight: 500;
+  letter-spacing: .16em; text-transform: uppercase;
+  color: rgba(250,246,240,.55); padding: 0 44px;
+}
+.ticker-text strong { color: var(--tan2); font-weight: 500; }
+@keyframes tick { from { transform: translateX(0); } to { transform: translateX(-50%); } }
+
+/* ══════════════════════════════════════
+   SHARED SECTION
+══════════════════════════════════════ */
+.sec-label {
+  font-size: .62rem; font-weight: 500;
+  letter-spacing: .26em; text-transform: uppercase;
+  color: var(--tan); display: flex; align-items: center; gap: 14px;
+  margin-bottom: 22px;
+}
+.sec-label::before {
+  content:''; display: inline-block;
+  width: 26px; height: 1px; background: var(--tan);
+}
+.sec-title {
+  font-family: 'Bodoni Moda', serif;
+  font-weight: 300; letter-spacing: -.02em;
+  line-height: 1.0; color: var(--brown);
+}
+
+/* REVEAL */
+.rvl {
+  opacity: 0; transform: translateY(36px);
+  transition: opacity .85s cubic-bezier(.4,0,.2,1), transform .85s cubic-bezier(.4,0,.2,1);
+}
+.rvl.on { opacity: 1; transform: translateY(0); }
+.d1 { transition-delay: .1s; }
+.d2 { transition-delay: .2s; }
+.d3 { transition-delay: .3s; }
+.d4 { transition-delay: .4s; }
+
+/* ══════════════════════════════════════
+   INTRO / ABOUT
+══════════════════════════════════════ */
+.about {
+  display: grid; grid-template-columns: 1fr 1fr;
+  min-height: 88vh;
+}
+.about-photo {
+  position: relative; overflow: hidden;
+}
+.about-photo img {
+  width: 100%; height: 100%; object-fit: cover; display: block;
+  transition: transform .9s cubic-bezier(.4,0,.2,1);
+}
+.about-photo:hover img { transform: scale(1.04); }
+.about-photo-overlay {
+  position: absolute; inset: 0;
+  background: linear-gradient(to right, transparent 55%, var(--bg) 100%);
+}
+
+.about-content {
+  background: var(--bg); padding: 100px 80px;
+  display: flex; flex-direction: column; justify-content: center;
+}
+.about-title { font-size: clamp(36px, 3.5vw, 58px); margin-bottom: 32px; }
+.about-body {
+  font-size: 1.05rem; font-weight: 300;
+  color: var(--muted); line-height: 1.9;
+  max-width: 460px; margin-bottom: 18px;
+}
+.about-body strong { color: var(--text); font-weight: 500; }
+
+.about-nums {
+  display: flex; gap: 44px; margin-top: 48px;
+  padding-top: 36px; border-top: 1px solid var(--border);
+}
+.num-val {
+  font-family: 'Bodoni Moda', serif;
+  font-size: 3.2rem; font-weight: 300;
+  color: var(--tan); line-height: 1;
+}
+.num-lbl {
+  font-size: .68rem; letter-spacing: .12em;
+  text-transform: uppercase; color: var(--muted); margin-top: 7px;
+}
+
+/* ══════════════════════════════════════
+   ACCOMMODATION
+══════════════════════════════════════ */
+.accom {
+  background: var(--brown);
+  padding: 120px 64px;
+}
+.accom-header {
+  display: flex; align-items: flex-end;
+  justify-content: space-between; margin-bottom: 72px;
+}
+.accom-title { font-size: clamp(36px, 4vw, 60px); color: var(--cream); }
+.accom-title .sec-label { color: var(--tan2); }
+.accom-title .sec-label::before { background: var(--tan2); }
+
+.accom-grid {
+  display: grid;
+  grid-template-columns: 5fr 4fr 3fr;
+  grid-template-rows: 380px 300px;
+  gap: 8px;
+}
+.accom-card {
+  position: relative; overflow: hidden;
+  background: var(--brown2);
+}
+.accom-card img {
+  width: 100%; height: 100%; object-fit: cover; display: block;
+  transition: transform .7s cubic-bezier(.4,0,.2,1), filter .4s;
+  filter: brightness(.88);
+}
+.accom-card:hover img { transform: scale(1.07); filter: brightness(1); }
+.accom-card-info {
+  position: absolute; inset: 0;
+  background: linear-gradient(to top, rgba(36,21,8,.9) 0%, transparent 55%);
+  display: flex; flex-direction: column; justify-content: flex-end;
+  padding: 28px 30px;
+}
+.accom-tag {
+  font-size: .6rem; font-weight: 500;
+  letter-spacing: .18em; text-transform: uppercase;
+  color: var(--tan2); margin-bottom: 8px;
+}
+.accom-name {
+  font-family: 'Bodoni Moda', serif;
+  font-size: 1.5rem; font-weight: 300;
+  color: var(--white); line-height: 1.2;
+}
+.accom-sub {
+  font-size: .78rem; color: rgba(255,255,255,.5);
+  margin-top: 6px; font-weight: 300;
+}
+
+.accom-card:nth-child(1) { grid-row: span 2; }
+.accom-card:nth-child(2) { }
+.accom-card:nth-child(3) { grid-row: span 2; }
+.accom-card:nth-child(4) { }
+
+.accom-link {
+  display: inline-flex; align-items: center; gap: 10px;
+  font-size: .72rem; font-weight: 500;
+  letter-spacing: .1em; text-transform: uppercase;
+  color: var(--tan2); text-decoration: none;
+  border: 1px solid rgba(212,168,120,.25);
+  padding: 12px 26px; border-radius: 1px;
+  align-self: flex-end;
+  transition: all .3s;
+}
+.accom-link:hover { background: var(--tan2); color: var(--brown); }
+.accom-link svg { width: 14px; height: 14px; }
+
+/* ══════════════════════════════════════
+   WELLNESS
+══════════════════════════════════════ */
+.wellness {
+  display: grid; grid-template-columns: 1fr 1fr;
+  min-height: 90vh;
+}
+.wellness-content {
+  background: var(--bg2); padding: 100px 80px;
+  display: flex; flex-direction: column; justify-content: center;
+}
+.wellness-title { font-size: clamp(36px, 3.5vw, 58px); margin-bottom: 36px; }
+.wellness-body {
+  font-size: 1rem; font-weight: 300;
+  color: var(--muted); line-height: 1.85; margin-bottom: 44px;
+}
+.wellness-body strong { color: var(--text); font-weight: 500; }
+
+.wellness-list {
+  display: grid; grid-template-columns: 1fr 1fr;
+  gap: 2px;
+}
+.w-item {
+  display: flex; align-items: center; gap: 14px;
+  padding: 16px 20px;
+  background: var(--bg3);
+  transition: background .2s;
+}
+.w-item:hover { background: var(--bg); }
+.w-dot {
+  width: 7px; height: 7px;
+  border-radius: 50%; background: var(--tan);
+  flex-shrink: 0;
+}
+.w-name {
+  font-size: .82rem; font-weight: 400;
+  color: var(--text); letter-spacing: .02em;
+}
+.wellness-hours {
+  margin-top: 36px; padding: 22px 24px;
+  background: var(--bg3); border-left: 3px solid var(--tan);
+  display: flex; align-items: center; gap: 20px;
+}
+.wellness-hours-icon {
+  font-size: 1.4rem; flex-shrink: 0;
+}
+.wellness-hours p {
+  font-size: .82rem; color: var(--muted); line-height: 1.6;
+}
+.wellness-hours strong { color: var(--text); font-weight: 500; }
+
+.wellness-photo {
+  position: relative; overflow: hidden;
+}
+.wellness-photo img {
+  width: 100%; height: 100%; object-fit: cover; display: block;
+  transition: transform .9s;
+}
+.wellness-photo:hover img { transform: scale(1.04); }
+.wellness-photo-overlay {
+  position: absolute; inset: 0;
+  background: linear-gradient(to left, transparent 55%, var(--bg2) 100%);
+}
+
+/* ══════════════════════════════════════
+   PARALLAX
+══════════════════════════════════════ */
+.parallax {
+  position: relative; height: 65vh; min-height: 480px;
+  overflow: hidden;
+  display: flex; align-items: center; justify-content: center;
+}
+.parallax-bg {
+  position: absolute; inset: -20%;
+  background-image: url('https://www.resort-johanka.cz/w1920/-580.jpg');
+  background-size: cover; background-position: center;
+  background-attachment: fixed;
+}
+.parallax-bg::after {
+  content:''; position: absolute; inset: 0;
+  background: rgba(36,21,8,.62);
+}
+.parallax-inner {
+  position: relative; z-index: 2;
+  text-align: center; padding: 0 60px;
+}
+.parallax-inner blockquote {
+  font-family: 'Bodoni Moda', serif;
+  font-size: clamp(26px, 3.8vw, 52px);
+  font-weight: 300; font-style: italic;
+  color: var(--white); line-height: 1.3;
+  max-width: 780px; margin: 0 auto 22px;
+}
+.parallax-inner cite {
+  font-size: .68rem; letter-spacing: .2em;
+  text-transform: uppercase; color: var(--tan2); font-style: normal;
+}
+
+/* ══════════════════════════════════════
+   RESTAURANT
+══════════════════════════════════════ */
+.restaurant {
+  padding: 120px 64px;
+  background: var(--bg);
+}
+.rest-inner {
+  display: grid; grid-template-columns: 3fr 5fr; gap: 80px;
+  align-items: start;
+}
+.rest-title { font-size: clamp(36px, 3.5vw, 58px); margin-bottom: 32px; }
+.rest-body {
+  font-size: 1rem; font-weight: 300; color: var(--muted);
+  line-height: 1.85; margin-bottom: 20px; max-width: 380px;
+}
+.rest-body strong { color: var(--text); font-weight: 500; }
+.rest-stats {
+  display: flex; gap: 36px; margin-top: 40px;
+  padding-top: 32px; border-top: 1px solid var(--border);
+}
+.rest-stat-n {
+  font-family: 'Bodoni Moda', serif;
+  font-size: 2.4rem; font-weight: 300; color: var(--tan); line-height: 1;
+}
+.rest-stat-l {
+  font-size: .64rem; letter-spacing: .12em;
+  text-transform: uppercase; color: var(--muted); margin-top: 6px;
+}
+
+.rest-photos {
+  display: grid;
+  grid-template-columns: 3fr 2fr;
+  grid-template-rows: 280px 220px;
+  gap: 8px;
+}
+.rest-photo { overflow: hidden; }
+.rest-photo img {
+  width: 100%; height: 100%; object-fit: cover; display: block;
+  transition: transform .7s cubic-bezier(.4,0,.2,1);
+}
+.rest-photo:hover img { transform: scale(1.06); }
+.rest-photo:nth-child(1) { grid-row: span 2; }
+
+/* ══════════════════════════════════════
+   PACKAGES
+══════════════════════════════════════ */
+.packages {
+  background: var(--bg2);
+  padding: 120px 64px;
+}
+.packages-header { margin-bottom: 72px; }
+.packages-title { font-size: clamp(36px, 4vw, 60px); }
+
+.packages-grid {
+  display: grid; grid-template-columns: repeat(3, 1fr);
+  gap: 2px;
+}
+.pkg-card {
+  background: var(--bg3);
+  padding: 48px 40px;
+  transition: background .3s, transform .3s;
+  position: relative;
+  overflow: hidden;
+}
+.pkg-card::before {
+  content:'';
+  position: absolute; top: 0; left: 0; right: 0;
+  height: 3px; background: var(--tan);
+  transform: scaleX(0);
+  transition: transform .35s cubic-bezier(.4,0,.2,1);
+}
+.pkg-card:hover { background: var(--bg); transform: translateY(-4px); }
+.pkg-card:hover::before { transform: scaleX(1); }
+
+.pkg-days {
+  font-family: 'Bodoni Moda', serif;
+  font-size: 4rem; font-weight: 300;
+  color: var(--tan); line-height: 1; margin-bottom: 4px;
+}
+.pkg-nights {
+  font-size: .68rem; letter-spacing: .14em;
+  text-transform: uppercase; color: var(--muted);
+  margin-bottom: 24px;
+}
+.pkg-name {
+  font-family: 'Bodoni Moda', serif;
+  font-size: 1.6rem; font-weight: 300;
+  color: var(--brown); margin-bottom: 16px;
+}
+.pkg-desc {
+  font-size: .88rem; font-weight: 300; color: var(--muted);
+  line-height: 1.75; margin-bottom: 32px;
+}
+.pkg-includes { list-style: none; margin-bottom: 36px; }
+.pkg-includes li {
+  font-size: .8rem; color: var(--text);
+  padding: 9px 0; border-bottom: 1px solid var(--border);
+  display: flex; align-items: center; gap: 12px;
+}
+.pkg-includes li::before {
+  content:''; width: 5px; height: 5px;
+  border-radius: 50%; background: var(--tan); flex-shrink: 0;
+}
+.pkg-link {
+  display: inline-flex; align-items: center; gap: 10px;
+  font-size: .72rem; font-weight: 500;
+  letter-spacing: .1em; text-transform: uppercase;
+  color: var(--tan); text-decoration: none;
+  transition: gap .2s, color .2s;
+}
+.pkg-link:hover { gap: 16px; color: var(--brown); }
+.pkg-link svg { width: 14px; height: 14px; }
+
+/* ══════════════════════════════════════
+   GALLERY
+══════════════════════════════════════ */
+.gallery {
+  padding: 120px 64px;
+  background: var(--bg);
+}
+.gallery-header { margin-bottom: 60px; }
+.gallery-title { font-size: clamp(36px, 4vw, 60px); }
+
+.gallery-grid {
+  display: grid;
+  grid-template-columns: repeat(12, 1fr);
+  grid-template-rows: 280px 320px;
+  gap: 8px;
+}
+.gp { overflow: hidden; background: var(--bg3); }
+.gp img {
+  width: 100%; height: 100%; object-fit: cover; display: block;
+  transition: transform .7s cubic-bezier(.4,0,.2,1), filter .4s;
+  filter: saturate(.85);
+}
+.gp:hover img { transform: scale(1.07); filter: saturate(1); }
+.gp:nth-child(1) { grid-column: span 4; }
+.gp:nth-child(2) { grid-column: span 5; }
+.gp:nth-child(3) { grid-column: span 3; }
+.gp:nth-child(4) { grid-column: span 3; }
+.gp:nth-child(5) { grid-column: span 4; }
+.gp:nth-child(6) { grid-column: span 5; }
+
+/* ══════════════════════════════════════
+   CONTACT
+══════════════════════════════════════ */
+.contact {
+  background: var(--brown);
+  padding: 120px 64px;
+}
+.contact-inner {
+  display: grid; grid-template-columns: 1fr 1fr; gap: 80px;
+  align-items: start;
+}
+.contact-title {
+  font-size: clamp(36px, 3.5vw, 58px); color: var(--cream);
+  margin-bottom: 56px;
+}
+.contact-title .sec-label { color: var(--tan2); }
+.contact-title .sec-label::before { background: var(--tan2); }
+
+.cinfo { display: flex; flex-direction: column; gap: 30px; }
+.cinfo-lbl {
+  font-size: .6rem; letter-spacing: .22em; text-transform: uppercase;
+  color: var(--tan2); margin-bottom: 8px;
+}
+.cinfo-val {
+  font-family: 'Bodoni Moda', serif;
+  font-size: 1.3rem; font-weight: 300;
+  color: var(--cream); text-decoration: none; display: block;
+  transition: color .2s; line-height: 1.4;
+}
+a.cinfo-val:hover { color: var(--tan2); }
+
+.csocials { display: flex; gap: 12px; margin-top: 6px; }
+.csoc-btn {
+  display: inline-flex; align-items: center; gap: 8px;
+  font-size: .7rem; font-weight: 500; letter-spacing: .1em;
+  text-transform: uppercase; color: var(--cream);
+  border: 1px solid rgba(250,246,240,.15);
+  padding: 9px 18px; border-radius: 1px;
+  text-decoration: none; transition: all .25s;
+}
+.csoc-btn:hover { background: var(--tan2); color: var(--brown); border-color: var(--tan2); }
+
+.contact-right {}
+.cmap {
+  overflow: hidden; margin-bottom: 20px;
+}
+.cmap iframe {
+  width: 100%; height: 380px; border: none; display: block;
+  filter: sepia(.4) contrast(.85) brightness(.9);
+}
+.cbook {
+  padding: 28px 32px;
+  background: rgba(250,246,240,.06);
+  border: 1px solid rgba(250,246,240,.1);
+}
+.cbook p {
+  font-size: .82rem; color: rgba(250,246,240,.5);
+  line-height: 1.6; margin-bottom: 14px;
+}
+.cbook a {
+  font-family: 'Bodoni Moda', serif;
+  font-size: 1.55rem; font-weight: 300; font-style: italic;
+  color: var(--tan2); text-decoration: none; transition: color .2s;
+}
+.cbook a:hover { color: var(--white); }
+
+/* ══════════════════════════════════════
+   FOOTER
+══════════════════════════════════════ */
+footer {
+  background: var(--brown2);
+  border-top: 1px solid rgba(250,246,240,.08);
+  padding: 36px 64px;
+  display: flex; align-items: center; justify-content: space-between;
+  flex-wrap: wrap; gap: 16px;
+}
+.footer-brand {
+  font-family: 'Bodoni Moda', serif;
+  font-size: 1.2rem; font-weight: 400;
+  color: var(--tan2); letter-spacing: .04em;
+}
+.footer-brand span { font-style: italic; }
+.footer-txt { font-size: .72rem; color: rgba(250,246,240,.3); letter-spacing: .05em; }
+.footer-ico { font-size: .68rem; color: rgba(250,246,240,.2); }
+
+/* ══════════════════════════════════════
+   RESPONSIVE
+══════════════════════════════════════ */
+@media (max-width: 1100px) {
+  .about, .wellness { grid-template-columns: 1fr; }
+  .about-photo, .wellness-photo { height: 56vh; }
+  .about-content, .wellness-content { padding: 64px 40px; }
+  .about-photo-overlay { background: linear-gradient(to bottom, transparent 55%, var(--bg) 100%); }
+  .wellness-photo-overlay { background: linear-gradient(to top, transparent 55%, var(--bg2) 100%); }
+  .accom-grid { grid-template-columns: 1fr 1fr; grid-template-rows: auto; }
+  .accom-card:nth-child(1) { grid-row: auto; grid-column: span 2; height: 340px; }
+  .accom-card:nth-child(3) { grid-row: auto; }
+  .rest-inner { grid-template-columns: 1fr; }
+  .packages-grid { grid-template-columns: 1fr; max-width: 480px; }
+}
+@media (max-width: 768px) {
+  .nav { padding: 18px 24px; }
+  .nav.scrolled { padding: 14px 24px; }
+  .nav-links { display: none; }
+  .nav-book { display: none; }
+  .nav-burger { display: flex; }
+  .nav-mob-close { right: 24px; }
+  .hero-content { padding: 0 24px 64px; flex-direction: column; align-items: flex-start; }
+  .hero-right { align-items: flex-start; }
+  .accom { padding: 80px 24px; }
+  .accom-grid { grid-template-columns: 1fr; }
+  .accom-card:nth-child(1) { grid-column: span 1; }
+  .restaurant { padding: 80px 24px; }
+  .packages { padding: 80px 24px; }
+  .gallery { padding: 80px 24px; }
+  .gallery-grid { grid-template-columns: 1fr 1fr; grid-template-rows: auto; }
+  .gp:nth-child(n) { grid-column: span 1; height: 220px; }
+  .gp:nth-child(1) { grid-column: span 2; }
+  .contact { padding: 80px 24px; }
+  .contact-inner { grid-template-columns: 1fr; gap: 48px; }
+  footer { padding: 28px 24px; }
+}
+</style>
+</head>
+<body>
+
+<!-- NAVBAR -->
+<nav class="nav" id="nav">
+  <a href="#" class="nav-logo">Resort <span>Johanka</span></a>
+  <ul class="nav-links">
+    <li><a href="#ubytovani">Ubytování</a></li>
+    <li><a href="#wellness">Wellness</a></li>
+    <li><a href="#restaurace">Restaurace</a></li>
+    <li><a href="#balicky">Balíčky</a></li>
+    <li><a href="#kontakt">Kontakt</a></li>
+    <li><a href="tel:+420731521839" class="nav-book">Rezervace</a></li>
+  </ul>
+  <button class="nav-burger" id="burger"><span></span><span></span><span></span></button>
+</nav>
+
+<div class="nav-mobile" id="mob">
+  <button class="nav-mob-close" id="mobClose">✕</button>
+  <a href="#ubytovani" onclick="closeMob()">Ubytování</a>
+  <a href="#wellness" onclick="closeMob()">Wellness</a>
+  <a href="#restaurace" onclick="closeMob()">Restaurace</a>
+  <a href="#balicky" onclick="closeMob()">Balíčky</a>
+  <a href="#kontakt" onclick="closeMob()">Kontakt</a>
+  <a href="tel:+420731521839">+420 731 521 839</a>
+</div>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-bg" id="heroBg"></div>
+  <div class="hero-content">
+    <div>
+      <div class="hero-eyebrow">Jižní Čechy &nbsp;·&nbsp; Treehouse & Hotel</div>
+      <h1 class="hero-title">
+        Místo plné<br>
+        <em>přírody</em><br>
+        a klidu
+      </h1>
+      <p class="hero-desc">Luxusní resort inspirovaný okolní krajinou. Wellness, skvělé jídlo a nezapomenutelné zážitky.</p>
+    </div>
+    <div class="hero-right">
+      <div class="hero-badges">
+        <span class="hero-badge">Wellness & SPA</span>
+        <span class="hero-badge">Treehouse ubytování</span>
+        <span class="hero-badge">Restaurace & Vinárna</span>
+      </div>
+      <a href="tel:+420731521839" class="hero-cta">
+        Rezervovat pobyt
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+          <path d="M5 12h14M12 5l7 7-7 7"/>
+        </svg>
+      </a>
+    </div>
+  </div>
+  <div class="hero-scroll">
+    <div class="hero-scroll-line"></div>
+    <span>Scroll</span>
+  </div>
+</section>
+
+<!-- TICKER -->
+<div class="ticker">
+  <div class="ticker-inner">
+    <span class="ticker-text"><strong>Wellness</strong> · Sauna · Vířivka · <strong>Treehouse</strong> · Restaurace · Víno · <strong>Masáže</strong> · Příroda · Relaxace · <strong>Romantika</strong> · </span>
+    <span class="ticker-text"><strong>Wellness</strong> · Sauna · Vířivka · <strong>Treehouse</strong> · Restaurace · Víno · <strong>Masáže</strong> · Příroda · Relaxace · <strong>Romantika</strong> · </span>
+  </div>
+</div>
+
+<!-- ABOUT -->
+<section class="about">
+  <div class="about-photo">
+    <img src="https://www.resort-johanka.cz/w1920/-866.jpg" alt="Resort Johanka">
+    <div class="about-photo-overlay"></div>
+  </div>
+  <div class="about-content">
+    <div class="rvl">
+      <div class="sec-label">O nás</div>
+      <h2 class="sec-title about-title">Víc než<br>jen resort</h2>
+    </div>
+    <p class="about-body rvl d1">
+      Resort Johanka je <strong>místo inspirované okolní přírodou</strong>. Nabízíme luxusní ubytování, moderní wellness, skvělou gastronomii a přátelskou atmosféru.
+    </p>
+    <p class="about-body rvl d2">
+      Odpočiňte si v <strong>treehousu</strong> s výhledem do krajiny, procestujte tělo v soukromé sauně nebo se nechte rozmazlovat <strong>masážemi a procedurami</strong>. Každý detail je tu pro vás.
+    </p>
+    <div class="about-nums rvl d3">
+      <div>
+        <div class="num-val">17</div>
+        <div class="num-lbl">Pokojů</div>
+      </div>
+      <div>
+        <div class="num-val">39</div>
+        <div class="num-lbl">Lůžek</div>
+      </div>
+      <div>
+        <div class="num-val">2</div>
+        <div class="num-lbl">Treehouse</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ACCOMMODATION -->
+<section class="accom" id="ubytovani">
+  <div class="accom-header rvl">
+    <div>
+      <div class="sec-label" style="color:var(--tan2);">Ubytování</div>
+      <h2 class="sec-title accom-title">Váš domov<br>v přírodě</h2>
+    </div>
+    <a href="https://www.resort-johanka.cz/pokoje.html" target="_blank" class="accom-link">
+      Všechny pokoje
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+        <path d="M5 12h14M12 5l7 7-7 7"/>
+      </svg>
+    </a>
+  </div>
+  <div class="accom-grid">
+    <div class="accom-card rvl">
+      <img src="https://www.resort-johanka.cz/uploads/fotogalerie/w1920/869.jpg" alt="Treehouse">
+      <div class="accom-card-info">
+        <div class="accom-tag">Exkluzivní</div>
+        <div class="accom-name">Treehouse<br>ubytování</div>
+        <div class="accom-sub">Soukromá sauna · Horká lázeň · Výhled do krajiny</div>
+      </div>
+    </div>
+    <div class="accom-card rvl d1">
+      <img src="https://www.resort-johanka.cz/uploads/fotogalerie/w1920/36.jpg" alt="Pokoj">
+      <div class="accom-card-info">
+        <div class="accom-tag">Hotel</div>
+        <div class="accom-name">Hotelové<br>pokoje</div>
+      </div>
+    </div>
+    <div class="accom-card rvl d2">
+      <img src="https://www.resort-johanka.cz/w1920/-868.jpg" alt="Treehouse 2">
+      <div class="accom-card-info">
+        <div class="accom-tag">Výhled</div>
+        <div class="accom-name">Krajina<br>a příroda</div>
+      </div>
+    </div>
+    <div class="accom-card rvl d2">
+      <img src="https://www.resort-johanka.cz/w1920/-44.jpg" alt="Pokoj detail">
+      <div class="accom-card-info">
+        <div class="accom-tag">Komfort</div>
+        <div class="accom-name">Vyhřívané<br>koupelny</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- WELLNESS -->
+<section class="wellness" id="wellness">
+  <div class="wellness-content">
+    <div class="rvl">
+      <div class="sec-label">Wellness & SPA</div>
+      <h2 class="sec-title wellness-title">Oáza klidu<br>a pohody</h2>
+    </div>
+    <p class="wellness-body rvl d1">
+      Náš wellness je otevřen <strong>každý den od 9:00 do 21:00</strong>. Dopřejte si dokonalý odpočinek v prostředí vytvořeném pro vaše tělo i mysl.
+    </p>
+    <div class="wellness-list rvl d2">
+      <div class="w-item"><div class="w-dot"></div><span class="w-name">Finská sauna</span></div>
+      <div class="w-item"><div class="w-dot"></div><span class="w-name">Vario sauna</span></div>
+      <div class="w-item"><div class="w-dot"></div><span class="w-name">Parní sauna</span></div>
+      <div class="w-item"><div class="w-dot"></div><span class="w-name">Vířivka (8 osob)</span></div>
+      <div class="w-item"><div class="w-dot"></div><span class="w-name">Kneippova stezka</span></div>
+      <div class="w-item"><div class="w-dot"></div><span class="w-name">Ochlazovací bazén</span></div>
+      <div class="w-item"><div class="w-dot"></div><span class="w-name">Dřevěná sudová lázeň</span></div>
+      <div class="w-item"><div class="w-dot"></div><span class="w-name">Masáže & procedury</span></div>
+    </div>
+    <div class="wellness-hours rvl d3">
+      <div class="wellness-hours-icon">🕘</div>
+      <p><strong>Denně 9:00 – 21:00</strong><br>Pro hotelové hosty a držitele sezónní vstupenky</p>
+    </div>
+  </div>
+  <div class="wellness-photo">
+    <img src="https://www.resort-johanka.cz/uploads/fotogalerie/w1920/303.jpg" alt="Wellness">
+    <div class="wellness-photo-overlay"></div>
+  </div>
+</section>
+
+<!-- PARALLAX -->
+<div class="parallax">
+  <div class="parallax-bg"></div>
+  <div class="parallax-inner rvl">
+    <blockquote>"Místo inspirované<br>okolní přírodou."</blockquote>
+    <cite>— Resort Johanka</cite>
+  </div>
+</div>
+
+<!-- RESTAURANT -->
+<section class="restaurant" id="restaurace">
+  <div class="rest-inner">
+    <div>
+      <div class="sec-label rvl">Gastronomie</div>
+      <h2 class="sec-title rest-title rvl d1">Chutě,<br>které<br>zůstanou</h2>
+      <p class="rest-body rvl d2">Náš šéfkuchař a tým se zaměřují na <strong>čerstvé a kvalitní suroviny</strong> s moderním přístupem k přípravě pokrmů.</p>
+      <p class="rest-body rvl d2">Rybí speciality, výběr vín, prémiová káva i asijské čaje. <strong>20 míst uvnitř + zimní zahrada + letní terasa.</strong></p>
+      <div class="rest-stats rvl d3">
+        <div>
+          <div class="rest-stat-n">40+</div>
+          <div class="rest-stat-l">Míst k sezení</div>
+        </div>
+        <div>
+          <div class="rest-stat-n">🐟</div>
+          <div class="rest-stat-l">Rybí speciality</div>
+        </div>
+        <div>
+          <div class="rest-stat-n">🍷</div>
+          <div class="rest-stat-l">Vinárna</div>
+        </div>
+      </div>
+    </div>
+    <div class="rest-photos rvl d1">
+      <div class="rest-photo">
+        <img src="https://www.resort-johanka.cz/uploads/fotogalerie/w1920/273.jpg" alt="Restaurace">
+      </div>
+      <div class="rest-photo">
+        <img src="https://www.resort-johanka.cz/w1920/-581.jpg" alt="Jídlo">
+      </div>
+      <div class="rest-photo">
+        <img src="https://www.resort-johanka.cz/w1920/-583.jpg" alt="Restaurace detail">
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- PACKAGES -->
+<section class="packages" id="balicky">
+  <div class="packages-header rvl">
+    <div class="sec-label">Pobytové balíčky</div>
+    <h2 class="sec-title packages-title">Vyberte si<br>svůj pobyt</h2>
+  </div>
+  <div class="packages-grid">
+    <div class="pkg-card rvl">
+      <div class="pkg-days">3</div>
+      <div class="pkg-nights">dny / 2 noci</div>
+      <div class="pkg-name">Relaxační pobyt</div>
+      <p class="pkg-desc">Ideální pro krátký oddech a dobití energie v přírodě.</p>
+      <ul class="pkg-includes">
+        <li>Ubytování v Treehouse</li>
+        <li>Soukromá sauna + sudová lázeň</li>
+        <li>Snídaně každý den</li>
+        <li>Vstup do wellness</li>
+      </ul>
+      <a href="https://www.resort-johanka.cz/relaxacni-pobyt-3-dny.html" target="_blank" class="pkg-link">
+        Zobrazit balíček
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+          <path d="M5 12h14M12 5l7 7-7 7"/>
+        </svg>
+      </a>
+    </div>
+    <div class="pkg-card rvl d1">
+      <div class="pkg-days">4</div>
+      <div class="pkg-nights">dny / 3 noci</div>
+      <div class="pkg-name">Romantický pobyt</div>
+      <p class="pkg-desc">Nezapomenutelný čas pro dva v luxusním prostředí plném přírody.</p>
+      <ul class="pkg-includes">
+        <li>Exkluzivní Treehouse pro 2</li>
+        <li>Soukromé wellness procedury</li>
+        <li>Romantická večeře</li>
+        <li>Snídaně na pokoj</li>
+      </ul>
+      <a href="https://www.resort-johanka.cz/romanticky-pobyt-v-treehouse.html" target="_blank" class="pkg-link">
+        Zobrazit balíček
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+          <path d="M5 12h14M12 5l7 7-7 7"/>
+        </svg>
+      </a>
+    </div>
+    <div class="pkg-card rvl d2">
+      <div class="pkg-days">5</div>
+      <div class="pkg-nights">dní / 4 noci</div>
+      <div class="pkg-name">Exclusive pobyt</div>
+      <p class="pkg-desc">Maximální luxus, péče a klid. Ten nejlepší pobyt, jaký si lze přát.</p>
+      <ul class="pkg-includes">
+        <li>Prémiové Treehouse ubytování</li>
+        <li>Denní masáže & procedury</li>
+        <li>Polopenzia (snídaně + večeře)</li>
+        <li>Privátní wellness neomezeně</li>
+      </ul>
+      <a href="https://www.resort-johanka.cz/exclusive-pobyt-v-treehouse.html" target="_blank" class="pkg-link">
+        Zobrazit balíček
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+          <path d="M5 12h14M12 5l7 7-7 7"/>
+        </svg>
+      </a>
+    </div>
+  </div>
+</section>
+
+<!-- GALLERY -->
+<section class="gallery">
+  <div class="gallery-header rvl">
+    <div class="sec-label">Atmosféra</div>
+    <h2 class="sec-title gallery-title">Galerie</h2>
+  </div>
+  <div class="gallery-grid">
+    <div class="gp rvl">
+      <img src="https://www.resort-johanka.cz/w1920/-865.jpg" alt="Resort">
+    </div>
+    <div class="gp rvl d1">
+      <img src="https://www.resort-johanka.cz/w1920/-301.jpg" alt="Wellness">
+    </div>
+    <div class="gp rvl d2">
+      <img src="https://www.resort-johanka.cz/w1920/-46.jpg" alt="Pokoj">
+    </div>
+    <div class="gp rvl d1">
+      <img src="https://www.resort-johanka.cz/w1920/-864.jpg" alt="Treehouse">
+    </div>
+    <div class="gp rvl d2">
+      <img src="https://www.resort-johanka.cz/w1920/-191.jpg" alt="SPA">
+    </div>
+    <div class="gp rvl d3">
+      <img src="https://www.resort-johanka.cz/w1920/-57.jpg" alt="Pokoj detail">
+    </div>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section class="contact" id="kontakt">
+  <div class="contact-inner">
+    <div>
+      <div class="sec-label rvl" style="color:var(--tan2);border:none;">Kontakt</div>
+      <h2 class="sec-title contact-title rvl d1">Těšíme se<br>na vás</h2>
+      <div class="cinfo">
+        <div class="rvl d1">
+          <div class="cinfo-lbl">Adresa</div>
+          <span class="cinfo-val">Resort Johanka a.s.</span>
+        </div>
+        <div class="rvl d2">
+          <div class="cinfo-lbl">Telefon & Rezervace</div>
+          <a href="tel:+420731521839" class="cinfo-val">+420 731 521 839</a>
+        </div>
+        <div class="rvl d3">
+          <div class="cinfo-lbl">Email</div>
+          <a href="mailto:info@resort-johanka.cz" class="cinfo-val">info@resort-johanka.cz</a>
+        </div>
+        <div class="rvl d3">
+          <div class="cinfo-lbl">Sledujte nás</div>
+          <div class="csocials">
+            <a href="https://www.facebook.com" target="_blank" class="csoc-btn">
+              <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+                <path d="M18 2h-3a5 5 0 00-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 011-1h3z"/>
+              </svg>
+              Facebook
+            </a>
+            <a href="https://www.resort-johanka.cz" target="_blank" class="csoc-btn">
+              <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+                <circle cx="12" cy="12" r="10"/><path d="M2 12h20M12 2a15.3 15.3 0 010 20M12 2a15.3 15.3 0 000 20"/>
+              </svg>
+              Web
+            </a>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="rvl d2">
+      <div class="cmap">
+        <iframe
+          src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d2560!2d14.7!3d49.15!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x0%3A0x0!2zUmVzb3J0IEpvaGFua2E!5e0!3m2!1scs!2scz!4v1"
+          allowfullscreen="" loading="lazy">
+        </iframe>
+      </div>
+      <div class="cbook">
+        <p>Rezervace ubytování a wellness procedur:</p>
+        <a href="tel:+420731521839">+420 731 521 839</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-brand">Resort <span>Johanka</span></div>
+  <p class="footer-txt">Jižní Čechy &nbsp;·&nbsp; info@resort-johanka.cz &nbsp;·&nbsp; +420 731 521 839</p>
+  <p class="footer-ico">Resort Johanka a.s.</p>
+</footer>
+
+<script>
+
+/* NAVBAR */
+const nav = document.getElementById('nav');
+window.addEventListener('scroll',()=> nav.classList.toggle('scrolled', scrollY>60));
+
+/* PARALLAX HERO */
+const heroBg = document.getElementById('heroBg');
+window.addEventListener('scroll',()=>{
+  if(heroBg) heroBg.style.transform = `scale(1.06) translateY(${scrollY*.22}px)`;
+});
+
+/* SCROLL REVEAL */
+const obs = new IntersectionObserver(es=>{
+  es.forEach(e=>{ if(e.isIntersecting) e.target.classList.add('on'); });
+},{ threshold: 0.1 });
+document.querySelectorAll('.rvl').forEach(el=>obs.observe(el));
+
+/* MOBILE MENU */
+const burger = document.getElementById('burger');
+const mob = document.getElementById('mob');
+const mobClose = document.getElementById('mobClose');
+burger.addEventListener('click',()=>mob.classList.add('open'));
+mobClose.addEventListener('click',()=>mob.classList.remove('open'));
+function closeMob(){ mob.classList.remove('open'); }
+</script>
+</body>
+</html>
